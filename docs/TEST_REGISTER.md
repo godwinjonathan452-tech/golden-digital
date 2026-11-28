@@ -140,9 +140,9 @@ Two further checks were added after the register work, so the suite grew from
 | Date | 28 Nov 2026 |
 | File | `.github/workflows/ci.yml` |
 | Trigger | pull requests, pushes to any branch except `main`, manual |
-| Steps | checkout → python 3.12 → install pyyaml → `check_site.py` → `check_canvas_text.js` |
+| Steps | checkout → python 3.12 → install pyyaml → `check_site.py` → `check_canvas_text.js` → `check_narration.js` |
 | Deploys | **No.** Uses `permissions: contents: read` and no secrets |
-| Status | **UNVERIFIED in GitHub Actions** — not yet run on the remote; it has only been validated as YAML locally |
+| Status | **VERIFIED in GitHub Actions** — run [46197451956](https://github.com/godwinjonathan452-tech/golden-digital/actions/runs/46197451956) on `agent/overnight-hardening`, conclusion `success`; all three test steps executed and passed |
 
 ### T-007 — `tests/check_narration.js`
 

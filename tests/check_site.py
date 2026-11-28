@@ -213,6 +213,24 @@ def labels_associated():
     )
 
 
+def cdn_scripts_pinned():
+    source = INDEX.read_text(encoding="utf-8")
+    external = re.findall(r"<script[^>]*src=\"(https?://[^\"]+)\"[^>]*>", source)
+    if not external:
+        return True, "no external scripts"
+    unpinned = []
+    for url in external:
+        tag = re.search(r"<script[^>]*src=\"" + re.escape(url) + r"\"[^>]*>", source).group(0)
+        versioned = re.search(r"@\d+\.\d+\.\d+", url) is not None
+        if not versioned or "integrity=" not in tag:
+            unpinned.append(url)
+    return not unpinned, (
+        f"{len(external)} external script(s) pinned with SRI"
+        if not unpinned
+        else f"unpinned or missing SRI: {unpinned}"
+    )
+
+
 def all_yaml_parses():
     import yaml
 
@@ -258,6 +276,7 @@ def main() -> int:
         ("skip_link_present", skip_link_present),
         ("labels_associated", labels_associated),
         ("all_yaml_parses", all_yaml_parses),
+        ("cdn_scripts_pinned", cdn_scripts_pinned),
         ("docs_registers_exist", docs_registers_exist),
         ("workflow_publishes_site_only", workflow_publishes_site_only),
         ("workflow_triggers_only_on_main", workflow_triggers_only_on_main),

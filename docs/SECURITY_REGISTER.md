@@ -31,7 +31,7 @@ It never records secrets.
 | SEC-02 | **Merging the `site/` move would break the live site** | **High** | Branch removes root `index.html`; Pages still builds from root | **OPEN — same blocker** |
 | SEC-03 | Supabase RLS unverified while a public client key is in use | **High** | `site/auth.js:4–6`; no schema or policy files in the repo | **OPEN — needs dashboard verification** |
 | SEC-04 | No privacy notice, terms or deletion path while collecting name/phone/country | **High** | `site/auth.js` signup payload | **OPEN — required before signup is enabled** |
-| SEC-05 | No Content-Security-Policy; CDN script pinned only to a major version | Medium | `site/index.html` CDN `<script src="...@2">` | **OPEN** |
+| SEC-05 | No Content-Security-Policy | Medium | no `Content-Security-Policy` meta or header | **OPEN** — the CDN pinning half of this entry is fixed, see SEC-14 |
 | SEC-06 | Auth calls have no error handling; failures hang the UI | Medium | `site/auth.js` handlers | **OPEN** |
 | SEC-07 | Phone verification requires a paid SMS provider | Medium | v5.0 §6 requirement | **BLOCKED — budget approval** |
 | SEC-08 | Client-side video export excludes iOS (WebM + `captureStream`) | Medium | `site/index.html` recorder | **OPEN** |
@@ -40,7 +40,7 @@ It never records secrets.
 | SEC-11 | Canvas advertisement text overflow | Low | fixed 27 Nov 2026 | **CLOSED — `tests/check_canvas_text.js`** |
 | SEC-12 | Header button class typo rendered a stray control on desktop | Low | fixed 27 Nov 2026 | **CLOSED — `tests/check_site.py`** |
 | SEC-13 | No automated secret scanning in CI | Medium | no CI beyond deploy | **OPEN** |
-| SEC-14 | No dependency pinning/SRI for the Supabase CDN script | Medium | `@2` only | **OPEN** |
+| SEC-14 | No dependency pinning/SRI for the Supabase CDN script | Medium | `site/index.html` | **FIXED 28 Nov 2026** — pinned to `2.119.2` with `integrity="sha384-…"` and `crossorigin="anonymous"`; verified in a browser that the pinned bundle loads and exposes `createClient`; `check_site.py :: cdn_scripts_pinned` fails any future unpinned external script |
 
 ---
 

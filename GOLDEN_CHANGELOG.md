@@ -117,6 +117,19 @@ November 28, 2026 · 22:40 · commit pending
 - Remaining work: contrast audit, captions, screen-reader and keyboard-only walkthroughs.
 - Next development step: real text-to-speech narration for the Video Studio.
 
+November 28, 2026 · 22:45 · commit pending
+
+- Stage: security hardening.
+- Files affected: site/index.html, tests/check_site.py, docs/SECURITY_REGISTER.md, docs/DECISIONS.md, docs/TEST_REGISTER.md.
+- Changes made: the Supabase library loaded from jsDelivr is now pinned to version 2.119.2 with a sha384 integrity hash and crossorigin anonymous, instead of the floating @2 tag; added an automated check that fails if any external script is unpinned or unsigned.
+- Reason: with @2 the CDN decided which code ran in every visitor's browser. A modified or broken release would have executed on the live site.
+- Tests performed: hash computed from the real CDN file; a scratch page loading the pinned URL with the integrity attribute ran in the browser and confirmed window.supabase.createClient exists; the full site still renders with the pinned script; check_site.py - 19/19.
+- Bugs discovered: none new.
+- Bugs fixed: unpinned third-party dependency (security register SEC-14).
+- Remaining work: version bumps are now a deliberate 5-step manual process, documented in docs/DECISIONS.md E-05.
+- Next development step: real text-to-speech narration for the Video Studio.
+- Also confirmed: the verification workflow now passes on GitHub Actions (run 46197451956), so tests run on every branch push and pull request.
+
 Permanent Update Format
 
 Every future development update must contain:

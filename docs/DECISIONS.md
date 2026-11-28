@@ -149,3 +149,29 @@ static, offline-capable and free.
 **Why:** the founder authorised bug fixes and documentation, not product scope.
 Items such as auth UI, credits and AI provider integration are recorded as work
 to schedule, not implemented unilaterally.
+
+### E-05 · Supabase CDN script pinned to an exact version with SRI
+
+**Decision:** `@supabase/supabase-js` is pinned to `2.119.2` and carries a
+`sha384` `integrity` hash with `crossorigin="anonymous"`.
+
+**Why:** the floating `@2` tag let the CDN decide which code ran on the site; a
+tampered or accidentally broken release would execute in every visitor's
+browser. An exact version plus SRI means the browser refuses anything that is
+not byte-identical to what was reviewed.
+
+**Cost of the choice:** upgrades are now manual. To bump:
+
+1. Get the new version from `https://data.jsdelivr.com/v1/package/npm/@supabase/supabase-js`
+2. `curl -sO https://cdn.jsdelivr.net/npm/@supabase/supabase-js@<version>/dist/umd/supabase.js`
+3. `openssl dgst -sha384 -binary supabase.js | openssl base64 -A`
+4. Update the URL and `integrity` in `site/index.html`
+5. Load the page and confirm `window.supabase.createClient` exists before merging
+
+**Guard:** `check_site.py :: cdn_scripts_pinned` fails CI if any external script
+lacks an exact version or an `integrity` attribute.
+
+**Risk accepted:** if jsDelivr ever drops a pinned version, the script stops
+loading. The library is not yet used by any live feature, so the blast radius is
+limited to future auth work.
+
