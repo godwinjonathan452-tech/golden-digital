@@ -14,20 +14,40 @@ It is NOT connected to a real AI model, user accounts, a database, payments,
 product listings, or live advertising. Those features must be developed and
 tested in later stages. Do not advertise these planned features as operational.
 
+CURRENT REPOSITORY STRUCTURE
+The website that is published lives in the site/ folder:
+- site/index.html
+- site/styles.css
+- site/app.js
+- site/auth.js        (Supabase handlers - not yet connected to any form)
+- site/golden-core.js (GOLDEN CORE classifier - not yet loaded by the page)
+
+Everything outside site/ is internal and must never be published:
+documentation, agent configurations, registers, tests and the blueprint.
+
 HOW TO USE ON ANDROID
-1. Download and extract golden-digital-starter.zip using your phone's Files app.
-2. Open github.com in Chrome and sign in.
-3. Create a new public repository named golden-digital.
-4. Open the repository, choose Add file > Upload files.
-5. Upload index.html, styles.css, app.js and README.txt from the extracted folder.
-6. Commit the files.
-7. In the repository, open Settings > Pages.
-8. Under Build and deployment, choose Deploy from a branch.
-9. Choose the main branch and /(root), then Save.
-10. Wait for GitHub Pages to publish. The website address will appear in Settings > Pages.
+1. Open github.com in Chrome and sign in.
+2. Open the golden-digital repository.
+3. To change a page, edit the file inside site/ (choose the file, then the
+   pencil icon). To add a file, use Add file > Upload files and place it in site/.
+4. Commit the change to a branch, not directly to main.
+5. In the repository, open Settings > Pages.
+6. Under Build and deployment, set Source to "GitHub Actions". The workflow in
+   .github/workflows/static.yml publishes only the site/ folder.
+7. Wait for the workflow to finish. The website address appears in Settings > Pages.
 
 If the phone interface hides a button, use Chrome's menu and select
 "Desktop site".
+
+IMPORTANT DEPLOYMENT NOTE
+GitHub Pages was originally set to "Deploy from a branch - main - / (root)".
+That configuration publishes the whole repository, including internal documents,
+and it conflicts with the site/ structure. It must be changed to "GitHub Actions"
+before the site/ structure is merged, otherwise the home page will be missing.
+
+HOW TO RUN THE TESTS
+python3 tests/check_site.py
+node tests/check_canvas_text.js
 
 FREE-TIER NOTE
 GitHub Pages can host a static public website for free within its published

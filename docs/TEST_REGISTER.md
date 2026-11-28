@@ -121,12 +121,68 @@ from `site/index.html` at run time, against a stub 2D context:
 
 ---
 
+### T-005 — `tests/check_site.py`, extended suite (final overnight run)
+
+| | |
+|---|---|
+| Date | 28 Nov 2026 |
+| Commit | `67c8e68` + working tree changes |
+| Result | **16/16 passed, exit 0** |
+| Added checks | `all_yaml_parses` (every `.yml`/`.yaml` in the repo), `docs_registers_exist` (all 9 G0 documents present) |
+
+Two further checks were added after the register work, so the suite grew from
+14 to 16. Both the original 14 and the new 2 pass.
+
+### T-006 — CI workflow added
+
+| | |
+|---|---|
+| Date | 28 Nov 2026 |
+| File | `.github/workflows/ci.yml` |
+| Trigger | pull requests, pushes to any branch except `main`, manual |
+| Steps | checkout → python 3.12 → install pyyaml → `check_site.py` → `check_canvas_text.js` |
+| Deploys | **No.** Uses `permissions: contents: read` and no secrets |
+| Status | **UNVERIFIED in GitHub Actions** — not yet run on the remote; it has only been validated as YAML locally |
+
+### T-007 — `tests/check_narration.js`
+
+| | |
+|---|---|
+| Date | 28 Nov 2026 |
+| File | `tests/check_narration.js` (new) |
+| Result | **7/7 passed, exit 0** |
+| Method | Executes the real `asSentence()` from `site/app.js` with a stub `document` |
+
+Covers: adds a full stop when missing · keeps existing `.` `?` `!` · trims
+whitespace · returns empty for empty input · no sentence runs into the next.
+
+### T-015 — Creative Director end-to-end (browser)
+
+| | |
+|---|---|
+| Date | 28 Nov 2026 |
+| Method | Filled name + description with no closing punctuation, clicked DIRECT MY ADVERTISEMENT |
+| Result | Plan rendered: product, photo status, style (Lifestyle product advertisement), presenter, music, narration, 6-scene storyboard |
+| Bug found | Narration read "...for every customer **Discover** the difference today" — missing sentence break when the description has no closing punctuation |
+| Fix | `asSentence()` added; re-tested in browser: reads "...for every customer. Discover the difference today." ✅ |
+
+### T-016 — Marketing Studio end-to-end + Copy button (browser)
+
+| | |
+|---|---|
+| Date | 28 Nov 2026 |
+| Method | Entered "Golden Crafts Lagos" and a description, clicked Create promotional draft, then Copy draft |
+| Result | Draft rendered correctly with headline, description, CTA and three hashtags (`#GoldenCraftsLagos #ShopSmall #DiscoverLocal`) |
+| Result | Copy button ran; the clipboard API is blocked in this environment, so the graceful fallback label "Select and copy the text above" appeared |
+| Not verified | The actual clipboard write (needs a permissioned browser) — fallback path proven instead |
+
+---
+
 ## 4. Not tested (honest gaps)
 
 | Area | Why | Status |
 |---|---|---|
 | Video export with a real photograph | No file-upload capability in the automated environment; manual export is desktop-only WebM | **UNVERIFIED** |
-| Clipboard copy button | Requires clipboard permission and a real click | **UNVERIFIED** |
 | Mobile layout at real device widths | No viewport emulation available in this session | **UNVERIFIED** — CSS inspected only |
 | Supabase signup/login | No signup UI exists; would write to a live database | **NOT APPLICABLE** until UI is built |
 | Cross-browser (Firefox/Safari) | Only Chromium available | **UNVERIFIED** |

@@ -31,6 +31,80 @@ November 11, 2026
 - GOLDEN_MASTER_BLUEPRINT.md created and saved, as confirmed by the founder.
 - Project vision, modules, account requirements, AI credits, security and roadmap documented.
 
+Publishing Safety and Audit Session
+
+November 27, 2026
+
+- Stage: repository hardening / audit.
+- Files affected: app.js, auth.js, golden-core.js, index.html, styles.css moved into site/; .github/workflows/static.yml; .gitignore.
+- Changes made: public assets relocated to site/; Pages artifact path changed to ./site; .gitignore added.
+- Reason: the workflow previously uploaded the repository root, so internal documentation and any future .env or key file would have been published publicly.
+- Tests performed: local server rooted at site/ - all 5 assets 200; internal documents 404.
+- Bugs discovered: none in the site itself.
+- Bugs fixed: publishing scope.
+- Remaining work: GitHub Pages must be switched to the GitHub Actions source before this can be merged (it is currently set to legacy branch deploy from the repository root, and merging would remove the root index.html).
+- Next development step: full repository audit against Master Blueprint v5.0.
+
+Overnight Hardening Session
+
+November 28, 2026 · 22:23 · branch agent/overnight-hardening · commit a2b5f66
+
+- Stage: test infrastructure.
+- Files affected: tests/check_site.py (new).
+- Changes made: 14 static checks - HTML structure, duplicate ids, asset resolution, in-page anchors, JS syntax, YAML validity, publish scope, secret patterns, plus two regression tests.
+- Reason: the project had no tests at all, so no feature could be honestly marked TESTED.
+- Tests performed: python3 tests/check_site.py - 12/14 passed, exit 1.
+- Bugs discovered: two confirmed - header button class "men u-toggle", canvas description overflow.
+- Bugs fixed: none in this commit (tests written first).
+- Remaining work: fix the two bugs; extend the suite.
+- Next development step: fix the header class typo.
+
+November 28, 2026 · 22:24 · commit 3f6070a
+
+- Stage: bug fix.
+- Files affected: site/index.html.
+- Changes made: class "men u-toggle" corrected to "menu-toggle"; aria-controls="mainNav" added.
+- Reason: the split class meant the responsive CSS never applied, so the hamburger button appeared on desktop next to the nav links.
+- Tests performed: check_site.py - 13/14; desktop browser screenshot confirms the button is gone from the nav.
+- Bugs fixed: stray desktop hamburger button.
+- Remaining work: canvas overflow.
+- Next development step: canvas text layout.
+
+November 28, 2026 · 22:25 · commit b456261
+
+- Stage: bug fix.
+- Files affected: site/index.html; tests/check_canvas_text.js (new).
+- Changes made: added wrapLines, fitLines and drawFittedText; product name, description, price and contact now wrap, shrink and ellipsize instead of overflowing the 720px canvas.
+- Reason: the description was truncated at 65 characters and drawn at a fixed 25px, running off the frame; name, price and contact had the same weakness.
+- Tests performed: node tests/check_canvas_text.js - 7/7 (executes the real functions from index.html against a stub context); check_site.py - 14/14; browser render confirmed.
+- Bugs fixed: canvas text overflow.
+- Remaining work: real narration, music, captions and video generation remain unimplemented.
+- Next development step: governance documentation.
+
+November 28, 2026 · 22:28 · commit 67c8e68
+
+- Stage: governance foundation (GACOS stage G0).
+- Files affected: AGENTS.md, agents/GACOS.md, agents/roster.md, docs/PROJECT_MASTER_REGISTER.md, docs/ROADMAP.md, docs/SECURITY_REGISTER.md, docs/TEST_REGISTER.md, docs/DECISIONS.md, docs/HISTORICAL_RECOVERY_REGISTER.md, .github/ISSUE_TEMPLATE/task.yml, tests/check_site.py.
+- Changes made: created the project registers the blueprint requires, the 50-seat roster, the GACOS architecture and the task template; added YAML and register-presence checks.
+- Reason: v5.0 §11 and §14 require a task registry, shared memory and registers before workforce work can begin; the project had none.
+- Tests performed: check_site.py - 16/16.
+- Bugs discovered: GitHub Pages is configured for legacy branch deployment from the repository root; the custom workflow fails at its deploy step, and the entire repository (including internal documents) is publicly downloadable.
+- Bugs fixed: none - requires a founder settings change.
+- Remaining work: 50 seats defined but none active; deployment blocker outstanding.
+- Next development step: founder switches Pages source to GitHub Actions, then the site/ restructure can merge.
+
+November 28, 2026 · 22:31 · commit pending
+
+- Stage: bug fix (found during end-to-end Creative Director test).
+- Files affected: site/app.js; tests/check_narration.js (new); .github/workflows/ci.yml (new, earlier this session); docs/TEST_REGISTER.md; docs/PROJECT_MASTER_REGISTER.md.
+- Changes made: added asSentence() so generated narration separates sentences when the user's description has no closing punctuation; added a narration test; added a verification CI workflow that runs all three test files on pull requests and development branches (it never deploys and uses no secrets).
+- Reason: the Creative Director narration read "...for every customer Discover the difference today" - two sentences ran together, which would sound wrong once real text-to-speech is added.
+- Tests performed: node tests/check_narration.js - 7/7; check_site.py - 16/16; check_canvas_text.js - 7/7; browser re-test of the Creative Director now reads "...for every customer. Discover the difference today."
+- Bugs discovered: the narration sentence-join defect above; also confirmed the browser can serve a cached app.js after an edit (cache-busting needed when verifying changes locally).
+- Bugs fixed: narration sentence join.
+- Remaining work: no narration audio yet; the copy button's clipboard write could not be verified in this environment (the fallback label was verified instead).
+- Next development step: real text-to-speech for the narration, then MP4 export.
+
 Permanent Update Format
 
 Every future development update must contain:

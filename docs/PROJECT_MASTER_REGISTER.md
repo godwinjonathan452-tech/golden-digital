@@ -123,8 +123,8 @@ append-and-amend, never rewrite-and-forget.
 | GD-042 | GOLDEN WORLD BUSINESS / BUSINESS OS | 5§4, 4§2 | **ANI** |
 | GD-043 | GOLDEN BUSINESS DNA | 5§4 | **ANI** |
 | GD-044 | GOLDEN BUSINESS AUTOPILOT | 5§4 | **ANI** |
-| GD-045 | MARKETING STUDIO — campaign planning, copywriting, creative production, automation | 5§4, 4§2 | **PI** — template builder **DV**; AI generation and automation **ANI** |
-| GD-046 | Creative Director — strategy, presenter, music, narration, storyboard, direction | 5§4, 4§2 | **INT** — rule-based, deployed, visible; does not generate assets |
+| GD-045 | MARKETING STUDIO — campaign planning, copywriting, creative production, automation | 5§4, 4§2 | **PI** — template builder **DV/TV** (end-to-end run 28 Nov 2026 incl. copy fallback); AI generation and automation **ANI** |
+| GD-046 | Creative Director — strategy, presenter, music, narration, storyboard, direction | 5§4, 4§2 | **TV** — rule-based, deployed, exercised end-to-end; does not generate assets. Narration punctuation bug found and fixed 28 Nov 2026 |
 | GD-047 | GOLDEN VIDEO STUDIO / AI AD ENGINE | 5§4, 5§5 | **PI** — canvas prototype **INT**; real AI video **ANI** |
 | GD-048 | Image generation and product enhancement | 5§4 | **ANI** |
 | GD-049 | Other creative production capabilities discussed | 5§4 | **ANI** — unspecified, see recovery register |
