@@ -142,6 +142,18 @@ November 28, 2026 · 22:52 · commit pending
 - Remaining work: the downscale path itself still needs one manual test with a real phone photo on a real device.
 - Next development step: real text-to-speech narration for the Video Studio.
 
+November 28, 2026 · 22:57 · commit pending
+
+- Stage: robustness for visitors without JavaScript.
+- Files affected: site/index.html, site/styles.css, tests/check_site.py.
+- Changes made: added a short message shown only when JavaScript is disabled, explaining that the rest of the page still works but the Marketing Studio and Video Studio need it; added a check that the message exists and names the affected tools.
+- Reason: with JavaScript off, the studio panels simply did nothing, with no explanation.
+- Tests performed: check_site.py - 21/21 including noscript_fallback_present; browser load on a clean origin confirms the normal page is unchanged.
+- Bugs discovered: none new.
+- Bugs fixed: silent failure for no-JavaScript visitors.
+- Remaining work: a screen-reader and keyboard-only pass is still outstanding.
+- Next development step: real text-to-speech narration for the Video Studio.
+
 Permanent Update Format
 
 Every future development update must contain:

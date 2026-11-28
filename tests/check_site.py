@@ -130,6 +130,18 @@ def inline_js_parses():
     )
 
 
+def noscript_fallback_present():
+    source = INDEX.read_text(encoding="utf-8")
+    match = re.search(r"<noscript>(.*?)</noscript>", source, re.S)
+    if not match:
+        return False, "no noscript message"
+    text = re.sub(r"<[^>]+>", " ", match.group(1)).strip()
+    mentions_studios = "Studio" in text
+    return bool(text) and mentions_studios, (
+        f"{len(text)} chars of fallback text" if mentions_studios else "fallback does not name the affected tools"
+    )
+
+
 def workflow_publishes_site_only():
     import yaml
 
@@ -302,6 +314,7 @@ def main() -> int:
         ("stylesheet_reachable", stylesheet_reachable),
         ("skip_link_present", skip_link_present),
         ("labels_associated", labels_associated),
+        ("noscript_fallback_present", noscript_fallback_present),
         ("all_yaml_parses", all_yaml_parses),
         ("cdn_scripts_pinned", cdn_scripts_pinned),
         ("docs_registers_exist", docs_registers_exist),

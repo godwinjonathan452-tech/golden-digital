@@ -8,3 +8,4 @@
 .skip-link{position:absolute;left:-9999px;top:0;z-index:50;background:#e7bd65;color:#17130b;padding:10px 16px;border-radius:0 0 8px 0;font:700 13px Manrope,sans-serif}
 .skip-link:focus{left:0}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #e7bd65;outline-offset:2px}
+.noscript-note{margin:0;padding:12px 7%;background:#2a2415;color:#f0dcae;font-size:12px;border-bottom:1px solid #e7bd6540}
