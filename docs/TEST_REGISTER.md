@@ -187,6 +187,19 @@ whitespace · returns empty for empty input · no sentence runs into the next.
 | Method note | The first verification attempt showed the skip link unstyled — the browser had cached the old CSS. Re-tested on a fresh origin (port 8901) to force a real fetch |
 | Still missing | Contrast audit, captions, screen-reader pass, keyboard-only walkthrough |
 
+### T-018 — Photo memory cap, honest error text, inline script syntax
+
+| | |
+|---|---|
+| Date | 28 Nov 2026 |
+| Why | A 12-megapixel phone photo decodes to ~50 MB of bitmap memory; low-end Android tabs can be killed mid-generation |
+| Change | `scaleToFit()` caps the long edge at 1600 px and re-draws oversized photos into an offscreen canvas before use; the blob URL is released once the copy exists |
+| Change | Selecting a non-image now says whether the previous photo is still in use, instead of silently keeping it |
+| Suite | `check_canvas_text.js` **12/12** — five new `scaleToFit` cases (landscape, portrait, small, exact cap, zero/sliver dimensions) executed against the real function read from `index.html` |
+| Suite | `check_site.py` **20/20** — new `inline_js_parses`, which `node --check`s the inline Video Studio script that `js_syntax_ok` never covered |
+| Browser | Smoke test on a clean origin: clicking CREATE with no photo shows "Please upload a product photo first.", proving the inline script loaded and wired without error |
+| **Not verified** | The actual downscale of a real uploaded photo — the file picker cannot be driven in this environment. The maths is unit-tested; the four-line canvas copy is not executed end-to-end |
+
 ---
 
 ## 4. Not tested (honest gaps)

@@ -278,7 +278,9 @@
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
-            status.textContent = "Please select an image.";
+            status.textContent = selectedImage
+                ? "That file is not an image. Your previous photo is still in use."
+                : "Please select an image file.";
             return;
         }
 
@@ -288,11 +290,25 @@
         selectedImage = new Image();
 
         selectedImage.onload = function () {
+
+            const target = scaleToFit(this.width, this.height, MAX_PHOTO_EDGE);
+
+            if (target.width !== this.width || target.height !== this.height) {
+                const shrink = document.createElement("canvas");
+                shrink.width = target.width;
+                shrink.height = target.height;
+                shrink.getContext("2d").drawImage(this, 0, 0, target.width, target.height);
+                selectedImage = shrink;
+                URL.revokeObjectURL(imageURL);
+                imageURL = null;
+            }
+
             status.textContent = "Product photo uploaded successfully!";
         };
 
         selectedImage.onerror = function () {
-            status.textContent = "Unable to load this image.";
+            selectedImage = null;
+            status.textContent = "Unable to load this image. Try a different photo.";
         };
 
         selectedImage.src = imageURL;
@@ -401,6 +417,22 @@
         const first = baseline - step * (lines.length - 1);
 
         lines.forEach((line, index) => ctx.fillText(line, x, first + step * index));
+    }
+
+    // A 12-megapixel phone photo decodes to roughly 50 MB of bitmap memory,
+    // which can exhaust a low-end Android tab. Cap the long edge before use.
+    const MAX_PHOTO_EDGE = 1600;
+
+    function scaleToFit(width, height, maxEdge) {
+        const longest = Math.max(width, height);
+        if (!longest || longest <= maxEdge) {
+            return { width: width, height: height };
+        }
+        const factor = maxEdge / longest;
+        return {
+            width: Math.max(1, Math.round(width * factor)),
+            height: Math.max(1, Math.round(height * factor))
+        };
     }
 
     function drawAdvertisement(elapsed) {

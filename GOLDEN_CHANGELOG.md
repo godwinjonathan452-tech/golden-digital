@@ -130,6 +130,18 @@ November 28, 2026 · 22:45 · commit pending
 - Next development step: real text-to-speech narration for the Video Studio.
 - Also confirmed: the verification workflow now passes on GitHub Actions (run 46197451956), so tests run on every branch push and pull request.
 
+November 28, 2026 · 22:52 · commit pending
+
+- Stage: mobile robustness and test coverage.
+- Files affected: site/index.html, tests/check_canvas_text.js, tests/check_site.py, docs/TEST_REGISTER.md.
+- Changes made: product photos are downscaled so their long edge is at most 1600 pixels before they are drawn, and the temporary blob URL is released once the smaller copy exists; choosing a non-image file now states clearly whether the previous photo is still in use; added a check that syntax-checks the inline Video Studio script, which the previous JS check did not cover.
+- Reason: a modern phone photo decodes to roughly 50 MB of bitmap memory and can kill a low-end Android tab while the video is generated; the inline script had no syntax coverage at all.
+- Tests performed: check_canvas_text.js - 12/12 including five new downscale cases against the real function; check_site.py - 20/20 including the new inline script check; browser smoke test confirms the Create button still validates and reports missing photo.
+- Bugs discovered: the previous photo stayed in use after a failed upload with no indication that this happened.
+- Bugs fixed: unbounded photo memory use; misleading upload error text; untested inline script.
+- Remaining work: the downscale path itself still needs one manual test with a real phone photo on a real device.
+- Next development step: real text-to-speech narration for the Video Studio.
+
 Permanent Update Format
 
 Every future development update must contain:

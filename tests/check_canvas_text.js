@@ -57,10 +57,10 @@ Object.defineProperty(ctx, "font", {
 
 const factory = new Function("ctx", `
     ${source}
-    return { wrapLines, fitLines, drawFittedText };
+    return { wrapLines, fitLines, drawFittedText, scaleToFit, MAX_PHOTO_EDGE };
 `);
 
-const { wrapLines, fitLines, drawFittedText } = factory(ctx);
+const { wrapLines, fitLines, drawFittedText, scaleToFit, MAX_PHOTO_EDGE } = factory(ctx);
 
 const results = [];
 function check(name, fn) {
@@ -168,6 +168,39 @@ check("price text shrinks to fit the 380px badge", () => {
         ctx.measureText(drawn[0].text).width <= 380,
         `price overflows badge: ${ctx.measureText(drawn[0].text).width.toFixed(0)}px`
     );
+});
+
+check("large photo is downscaled to the memory cap", () => {
+    const big = scaleToFit(4032, 3024, MAX_PHOTO_EDGE);
+    assert(
+        Math.max(big.width, big.height) === MAX_PHOTO_EDGE,
+        `long edge is ${Math.max(big.width, big.height)}, expected ${MAX_PHOTO_EDGE}`
+    );
+    const ratioError = Math.abs(big.width / big.height - 4032 / 3024);
+    assert(ratioError < 0.01, `aspect ratio drifted by ${ratioError.toFixed(3)}`);
+});
+
+check("portrait photo keeps its orientation", () => {
+    const tall = scaleToFit(3000, 4000, MAX_PHOTO_EDGE);
+    assert(tall.height === MAX_PHOTO_EDGE, `height ${tall.height}, expected ${MAX_PHOTO_EDGE}`);
+    assert(tall.width === 1200, `width ${tall.width}, expected 1200`);
+});
+
+check("small photo is left untouched", () => {
+    const small = scaleToFit(800, 600, MAX_PHOTO_EDGE);
+    assert(small.width === 800 && small.height === 600, `got ${small.width}x${small.height}`);
+});
+
+check("photo exactly at the cap is untouched", () => {
+    const edge = scaleToFit(1600, 900, MAX_PHOTO_EDGE);
+    assert(edge.width === 1600 && edge.height === 900, `got ${edge.width}x${edge.height}`);
+});
+
+check("zero-dimension image cannot produce a zero-size canvas", () => {
+    const broken = scaleToFit(0, 0, MAX_PHOTO_EDGE);
+    assert(broken.width === 0 && broken.height === 0, "identity expected for empty input");
+    const sliver = scaleToFit(10000, 1, MAX_PHOTO_EDGE);
+    assert(sliver.height >= 1, `height collapsed to ${sliver.height}`);
 });
 
 const failed = results.filter(([, ok]) => !ok);

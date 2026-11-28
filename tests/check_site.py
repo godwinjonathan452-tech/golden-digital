@@ -104,6 +104,32 @@ def js_syntax_ok():
     return not bad, "all JS files parse" if not bad else f"syntax errors: {bad}"
 
 
+def inline_js_parses():
+    if not subprocess.run(["which", "node"], capture_output=True).stdout.strip():
+        return True, "SKIPPED — node not installed"
+    source = INDEX.read_text(encoding="utf-8")
+    blocks = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", source, re.S)
+    blocks = [b for b in blocks if b.strip()]
+    if not blocks:
+        return True, "no inline scripts"
+    import tempfile
+
+    bad = []
+    for i, block in enumerate(blocks):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as fh:
+            fh.write(block)
+            path = fh.name
+        try:
+            r = subprocess.run(["node", "--check", path], capture_output=True, text=True)
+            if r.returncode != 0:
+                bad.append(f"block {i + 1}: {r.stderr.strip().splitlines()[:1]}")
+        finally:
+            Path(path).unlink(missing_ok=True)
+    return not bad, (
+        f"{len(blocks)} inline script(s) parse" if not bad else f"syntax errors: {bad}"
+    )
+
+
 def workflow_publishes_site_only():
     import yaml
 
@@ -272,6 +298,7 @@ def main() -> int:
         ("no_root_absolute_assets", no_root_absolute_assets),
         ("anchors_resolve", anchors_resolve),
         ("js_syntax_ok", js_syntax_ok),
+        ("inline_js_parses", inline_js_parses),
         ("stylesheet_reachable", stylesheet_reachable),
         ("skip_link_present", skip_link_present),
         ("labels_associated", labels_associated),
