@@ -200,6 +200,20 @@ whitespace · returns empty for empty input · no sentence runs into the next.
 | Browser | Smoke test on a clean origin: clicking CREATE with no photo shows "Please upload a product photo first.", proving the inline script loaded and wired without error |
 | **Not verified** | The actual downscale of a real uploaded photo — the file picker cannot be driven in this environment. The maths is unit-tested; the four-line canvas copy is not executed end-to-end |
 
+### T-019 — Pages platform verification after the source switch
+
+| | |
+|---|---|
+| Date | 28 Nov 2026 |
+| Trigger | Founder changed Settings → Pages → Source to "GitHub Actions" |
+| Checked | `GET /repos/…/pages` → `build_type: workflow`, `status: built` (was `legacy`) |
+| Checked | Latest deployment `8105875837`, sha `3e3416d`, created 27 Nov 09:05 UTC — `3e3416d` is `main` |
+| Checked | Live URL `https://godwinjonathan452-tech.github.io/golden-digital/` → **HTTP 200**, title "GOLDEN DIGITAL — Grow beyond limits" |
+| Checked | Workflows present: `ci.yml` (branch only), `static.yml`, dynamic `pages-build-deployment` |
+| Finding | The live page contains **no** `wrapLines` and still loads `supabase-js@2`. None of tonight's fixes are deployed; the live site is the pre-fix build |
+| Finding | `main`'s `static.yml` uploads `path: '.'`, so a push to `main` would publish the whole repo. Probed `/docs/GOLDEN_AI_HEADQUARTERS.md` and `/agents/chief-ai-manager.md` → **HTTP 200** |
+| Conclusion | The platform change is in effect and the site still serves. Deploying the branch would be the first deployment of the new layout — **not done, waiting for approval** |
+
 ---
 
 ## 4. Not tested (honest gaps)

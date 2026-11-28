@@ -102,11 +102,17 @@ the founder approves a change.
 | Agents | **0 of 50 active**; 1 specification |
 | Tests | 21 automated checks passing |
 
-**Deployment blocker:** GitHub Pages is configured for legacy branch deployment
-from the repository root. The custom workflow's deploy step therefore fails.
-Merging the `site/` restructure would break the live homepage until the founder
-switches Pages → Source → GitHub Actions. See `docs/SECURITY_REGISTER.md`
-SEC-01/SEC-02 and `docs/DECISIONS.md` D-004.
+**Deployment state (28 Nov 2026):** the founder switched Pages → Source to
+**GitHub Actions**, so `build_type` is now `workflow` and the live site is
+served from the last successful deployment (`3e3416d`, i.e. `main`). Nothing on
+this branch is published until it merges.
+
+**Live gap:** `main`'s `static.yml` still uploads `path: '.'`, so pushing to
+`main` before the merge publishes the whole repository, including `docs/` and
+`agents/` (both currently answer HTTP 200). Merging
+`agent/overnight-hardening` swaps that workflow for the `./site` version. Do not
+push to `main` until then. See `docs/SECURITY_REGISTER.md` SEC-01 and
+`docs/DECISIONS.md` D-004.
 
 ## 6. Before you start work
 

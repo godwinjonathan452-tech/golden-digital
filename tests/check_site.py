@@ -130,6 +130,23 @@ def inline_js_parses():
     )
 
 
+INTERNAL_SUFFIXES = {".md", ".pdf", ".docx", ".doc", ".py", ".yml", ".yaml", ".sh", ".toml", ".env"}
+
+
+def site_publishes_no_internal_files():
+    leaked = []
+    for path in sorted(SITE.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.name.startswith(".") or path.suffix.lower() in INTERNAL_SUFFIXES:
+            leaked.append(str(path.relative_to(SITE)))
+    return not leaked, (
+        f"{len(list(SITE.rglob('*')))} entries, all public assets"
+        if not leaked
+        else f"internal files would be published: {leaked}"
+    )
+
+
 def noscript_fallback_present():
     source = INDEX.read_text(encoding="utf-8")
     match = re.search(r"<noscript>(.*?)</noscript>", source, re.S)
@@ -143,6 +160,9 @@ def noscript_fallback_present():
 
 
 def workflow_publishes_site_only():
+    if not have_yaml():
+        return True, "SKIPPED — pyyaml not installed (CI installs it)"
+
     import yaml
 
     doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
@@ -159,6 +179,9 @@ def workflow_publishes_site_only():
 
 
 def workflow_triggers_only_on_main():
+    if not have_yaml():
+        return True, "SKIPPED — pyyaml not installed (CI installs it)"
+
     import yaml
 
     doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
@@ -269,7 +292,18 @@ def cdn_scripts_pinned():
     )
 
 
+def have_yaml():
+    try:
+        import yaml  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
 def all_yaml_parses():
+    if not have_yaml():
+        return True, "SKIPPED — pyyaml not installed (CI installs it)"
+
     import yaml
 
     files = sorted(
@@ -315,6 +349,7 @@ def main() -> int:
         ("skip_link_present", skip_link_present),
         ("labels_associated", labels_associated),
         ("noscript_fallback_present", noscript_fallback_present),
+        ("site_publishes_no_internal_files", site_publishes_no_internal_files),
         ("all_yaml_parses", all_yaml_parses),
         ("cdn_scripts_pinned", cdn_scripts_pinned),
         ("docs_registers_exist", docs_registers_exist),

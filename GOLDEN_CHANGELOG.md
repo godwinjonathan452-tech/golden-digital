@@ -154,6 +154,18 @@ November 28, 2026 · 22:57 · commit pending
 - Remaining work: a screen-reader and keyboard-only pass is still outstanding.
 - Next development step: real text-to-speech narration for the Video Studio.
 
+November 29, 2026 · 09:20 · commit pending
+
+- Stage: deployment platform verification.
+- Files affected: docs/DECISIONS.md, docs/SECURITY_REGISTER.md, docs/ROADMAP.md, docs/TEST_REGISTER.md, docs/PROJECT_MASTER_REGISTER.md, AGENTS.md, tests/check_site.py.
+- Changes made: recorded that the founder switched GitHub Pages to the GitHub Actions source and that P-4, SEC-02 and decision D-004 are therefore resolved; added a check that refuses to publish internal files if they are ever placed in site/; made the three YAML checks skip clearly instead of failing red when pyyaml is absent locally; hardened the suite to 22 checks.
+- Reason: the deployment platform changed, so the records that described the old platform were wrong and would mislead the next session.
+- Tests performed: check_site.py - 22/22 with pyyaml, and 22/22 with pyyaml hidden (three checks report SKIPPED); the new publishing guard was proved by dropping a NOTES.md into site/ (FAIL) and removing it (PASS); canvas 12/12; narration 7/7; Pages API and live URL probed directly.
+- Bugs discovered: main's static.yml still publishes the repository root, so a push to main today would publish docs/ and agents/, which already answer HTTP 200; none of tonight's fixes are live because the deployed commit predates them.
+- Bugs fixed: a local environment without pyyaml reported three false failures; nothing now stops an internal document being placed in site/.
+- Remaining work: the branch is not merged and not deployed. Waiting for founder approval.
+- Next development step: after approval, merge and watch the first workflow-based deployment; before that, nothing should be pushed to main.
+
 Permanent Update Format
 
 Every future development update must contain:

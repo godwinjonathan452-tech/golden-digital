@@ -284,8 +284,9 @@ append-and-amend, never rewrite-and-forget.
 | GD-180 | `AGENTS.md` | **DV** — created 27 Nov 2026 |
 | GD-181 | `agents/GACOS.md` | **DV** — created 27 Nov 2026 |
 | GD-182 | `agents/roster.md` (50 seats) | **DV** — created 27 Nov 2026 |
-| GD-183 | Automated test suite | **DV** — `tests/check_site.py` 14 checks, `tests/check_canvas_text.js` 7 checks |
+| GD-183 | Automated test suite | **DV** — `tests/check_site.py` 22 checks, `tests/check_canvas_text.js` 12 checks, `tests/check_narration.js` 7 checks; all three run in CI and passed on GitHub Actions 28 Nov 2026 |
 | GD-184 | 95-module inventory | **ANI — UNRECOVERED** |
+| GD-185 | Deployment platform publishes only `site/` | **PI** — Pages source switched to GitHub Actions 28 Nov 2026 (`build_type: workflow`); the `./site` workflow is written and tested, but `main` still carries the root-publishing workflow until the branch merges. Platform change confirmed via API; the deploy itself has not been exercised |
 
 ---
 

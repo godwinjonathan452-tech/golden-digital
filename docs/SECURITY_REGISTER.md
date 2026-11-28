@@ -27,8 +27,8 @@ It never records secrets.
 
 | ID | Risk | Severity | Evidence | Status |
 |---|---|---|---|---|
-| SEC-01 | **GitHub Pages publishes the entire repository** (internal docs, agent configs, and the v5.0 blueprint if committed) | **High** | Pages API: `build_type: legacy`, source `main`, path `/`. `docs/` and `agents/` return HTTP 200 publicly | **OPEN — mitigation prepared, blocked on founder action** |
-| SEC-02 | **Merging the `site/` move would break the live site** | **High** | Branch removes root `index.html`; Pages still builds from root | **OPEN — same blocker** |
+| SEC-01 | **GitHub Pages publishes the entire repository** (internal docs, agent configs, and the v5.0 blueprint if committed) | **High** | Pages now `build_type: workflow`, but `main`'s workflow still uploads `path: '.'`. Probe 28 Nov 2026: `/docs/GOLDEN_AI_HEADQUARTERS.md` and `/agents/chief-ai-manager.md` return **HTTP 200** | **OPEN — fix is written and tested on `agent/overnight-hardening`; closes on merge** |
+| SEC-02 | **Merging the `site/` move would break the live site** | **High** | Was: Pages built from root. Now `build_type: workflow`; the branch's `static.yml` uploads `./site`, which contains `index.html` | **CLEARED 28 Nov 2026** — the merge now deploys `./site` correctly; guarded by `workflow_publishes_site_only` and `site_publishes_no_internal_files` |
 | SEC-03 | Supabase RLS unverified while a public client key is in use | **High** | `site/auth.js:4–6`; no schema or policy files in the repo | **OPEN — needs dashboard verification** |
 | SEC-04 | No privacy notice, terms or deletion path while collecting name/phone/country | **High** | `site/auth.js` signup payload | **OPEN — required before signup is enabled** |
 | SEC-05 | No Content-Security-Policy | Medium | no `Content-Security-Policy` meta or header | **OPEN** — the CDN pinning half of this entry is fixed, see SEC-14 |

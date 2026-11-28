@@ -49,16 +49,21 @@ Requires legal and tax advice. Cannot be resolved by an agent.
 
 ### D-004 · GitHub Pages source change
 
-**Status:** OPEN — founder action · **Raised:** 27 Nov 2026 · **Blocks:** P-4, SEC-01, SEC-02
+**Status:** **RESOLVED 28 Nov 2026** — founder changed Settings → Pages →
+Source to **"GitHub Actions"** · **Raised:** 27 Nov 2026 · **Unblocks:** P-4,
+SEC-01, SEC-02, merge of `site/`
 
-**Decision needed:** change Settings → Pages → Source from "Deploy from a
-branch: main /" to **"GitHub Actions"**.
+**Decision taken:** Pages now deploys from the workflow, not from the branch.
 
-Without it: the custom workflow fails on every push, the whole repository
-(including internal docs) stays publicly downloadable, and merging the `site/`
-move would break the live homepage.
+**Verified after the change** (28 Nov 2026): Pages API reports
+`build_type: workflow`, `status: built`; the live URL answers HTTP 200 with the
+previous content; the newest deployment is `3e3416d`, which is `main`.
 
-**Recommendation:** approve. It costs nothing and is reversible in the same screen.
+**Consequence still open:** `main`'s own `static.yml` publishes `path: '.'`, so
+a push to `main` today would publish the whole repository — including
+`docs/` and `agents/`, which answer HTTP 200 right now. The merge of
+`agent/overnight-hardening` replaces that workflow with the `./site` version and
+closes the gap. **Until that merge lands, do not push to `main`.**
 
 ---
 

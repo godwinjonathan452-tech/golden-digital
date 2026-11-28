@@ -36,17 +36,16 @@ committed, the v5.0 blueprint itself.
 | P-1 | Move public assets into `site/` | **DONE** — commit `9f4a4eb` | `git mv`, history preserved |
 | P-2 | Point the Pages artifact at `./site` | **DONE** — `static.yml` | `tests/check_site.py: workflow_publishes_site_only` |
 | P-3 | Add `.gitignore` for secrets, dependencies, build output | **DONE** — commit `9f4a4eb` | 57 lines |
-| P-4 | Switch GitHub Pages source to "GitHub Actions" | **BLOCKED — founder action required** | Pages API reports `build_type: legacy`, source `main`/`/` |
+| P-4 | Switch GitHub Pages source to "GitHub Actions" | **DONE 28 Nov 2026** — founder action | Pages API reports `build_type: workflow`, `status: built`; live site HTTP 200 |
 
-**Why P-4 blocks everything:** with Pages configured for legacy branch
-deployment from the repository root, merging the `site/` move would publish a
-root that no longer contains `index.html`. The site would break. The custom
-workflow's `deploy-pages` step is already failing for the same reason
-(run 45970728583, step 5).
+**P-4 is done.** Pages now builds from the workflow, so the `site/` merge is
+safe and `./site` becomes the published root on the first deploy after merge.
 
-**Founder action:** Settings → Pages → Build and deployment → Source →
-**GitHub Actions**. Then the branch can merge and `./site` becomes the
-published root.
+**Remaining exposure until merge:** `main`'s `static.yml` still uploads
+`path: '.'`. A push to `main` before the merge would publish the whole
+repository; `/docs/GOLDEN_AI_HEADQUARTERS.md` and `/agents/chief-ai-manager.md`
+already answer HTTP 200. The merge replaces that workflow. Until then: no push
+to `main`, and no deploy without founder approval.
 
 ---
 
@@ -142,5 +141,6 @@ be satisfied before any agent may be described as operational.
    that would meter AI spend. Mitigation: the free pipeline costs nothing, and
    task 1-2 (server-side proxy) must land before any paid provider is enabled.
 2. **Phone verification is a paid dependency** that Phase 2 assumes.
-3. **Deployment is currently unsafe** (P-4). No product work should reach `main`
-   until that is fixed.
+3. **Deployment is safe to merge but not yet merged** (P-4 done). `main` still
+   carries the root-publishing workflow, so nothing should be pushed to `main`
+   until `agent/overnight-hardening` merges.
