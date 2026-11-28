@@ -218,7 +218,7 @@ append-and-amend, never rewrite-and-forget.
 |---|---|---|---|
 | GD-125 | Affordable Android + weak connections; low-data options | 5§8, 5§12 | **PI** — page is light; canvas recording is heavy |
 | GD-126 | Mobile-first UX | 5§8 | **DV** |
-| GD-127 | Accessibility for disabilities and varied digital literacy | 5§8 | **PI** — partial ARIA; contrast/captions missing |
+| GD-127 | Accessibility for disabilities and varied digital literacy | 5§8 | **PI** — skip link, focus-visible outlines, label associations and role=img added 28 Nov 2026; contrast audit, captions and screen-reader pass still missing |
 | GD-128 | Multiple languages, regional adaptation | 5§8 | **ANI** |
 | GD-129 | Data isolation between users/organisations | 5§8 | **ANI** |
 

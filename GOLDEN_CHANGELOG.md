@@ -105,6 +105,18 @@ November 28, 2026 · 22:31 · commit pending
 - Remaining work: no narration audio yet; the copy button's clipboard write could not be verified in this environment (the fallback label was verified instead).
 - Next development step: real text-to-speech for the narration, then MP4 export.
 
+November 28, 2026 · 22:40 · commit pending
+
+- Stage: accessibility improvement.
+- Files affected: site/index.html, site/styles.css, tests/check_site.py, docs/PROJECT_MASTER_REGISTER.md, docs/TEST_REGISTER.md.
+- Changes made: added a "Skip to content" link targeting <main id="main">; added :focus-visible outlines for links, buttons and form fields; associated the five Video Studio labels with their inputs; gave the decorative hero graphic role="img" so its label is announced; added two automated checks (skip_link_present, labels_associated).
+- Reason: keyboard and screen-reader users could not jump past the navigation, could not see focus, and the Video Studio inputs were announced without names.
+- Tests performed: check_site.py - 18/18; browser load on a clean origin confirms the skip link is hidden until focused and the layout is unchanged.
+- Bugs discovered: browser caching can silently hide CSS changes during local verification (found when the skip link first appeared unstyled).
+- Bugs fixed: unlabelled form controls; missing focus indication; no bypass mechanism.
+- Remaining work: contrast audit, captions, screen-reader and keyboard-only walkthroughs.
+- Next development step: real text-to-speech narration for the Video Studio.
+
 Permanent Update Format
 
 Every future development update must contain:

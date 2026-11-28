@@ -176,6 +176,17 @@ whitespace · returns empty for empty input · no sentence runs into the next.
 | Result | Copy button ran; the clipboard API is blocked in this environment, so the graceful fallback label "Select and copy the text above" appeared |
 | Not verified | The actual clipboard write (needs a permissioned browser) — fallback path proven instead |
 
+### T-017 — Accessibility changes (suite + browser)
+
+| | |
+|---|---|
+| Date | 28 Nov 2026 |
+| Changes | skip link to `#main`; `<main id="main">`; `role="img"` on the decorative hero visual; five video-studio labels associated with their inputs; `:focus-visible` outlines |
+| Suite | `check_site.py` **18/18** including new `skip_link_present` and `labels_associated` (9 labels) |
+| Browser | Clean-origin load: skip link hidden until focused, page layout unchanged |
+| Method note | The first verification attempt showed the skip link unstyled — the browser had cached the old CSS. Re-tested on a fresh origin (port 8901) to force a real fetch |
+| Still missing | Contrast audit, captions, screen-reader pass, keyboard-only walkthrough |
+
 ---
 
 ## 4. Not tested (honest gaps)

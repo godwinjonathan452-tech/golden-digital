@@ -188,6 +188,31 @@ def stylesheet_reachable():
     return css.count("@media") >= 2, f"{css.count('@media')} media queries"
 
 
+def skip_link_present():
+    source = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<a[^>]*class="skip-link"[^>]*href="#([\w-]+)"', source)
+    if not match:
+        return False, "no skip link"
+    target = match.group(1)
+    exists = re.search(r'id="%s"' % re.escape(target), source) is not None
+    return exists, f"targets #{target}" if exists else f"target #{target} missing"
+
+
+def labels_associated():
+    source = INDEX.read_text(encoding="utf-8")
+    ids = set(re.findall(r'id="([^"]+)"', source))
+    labels = re.findall(r"<label([^>]*)>", source)
+    unassociated = []
+    for attrs in labels:
+        match = re.search(r'for="([^"]+)"', attrs)
+        target = match.group(1) if match else None
+        if target not in ids:
+            unassociated.append(target or "(no for attribute)")
+    return not unassociated, (
+        f"{len(labels)} label(s) associated" if not unassociated else f"unassociated: {unassociated}"
+    )
+
+
 def all_yaml_parses():
     import yaml
 
@@ -230,6 +255,8 @@ def main() -> int:
         ("anchors_resolve", anchors_resolve),
         ("js_syntax_ok", js_syntax_ok),
         ("stylesheet_reachable", stylesheet_reachable),
+        ("skip_link_present", skip_link_present),
+        ("labels_associated", labels_associated),
         ("all_yaml_parses", all_yaml_parses),
         ("docs_registers_exist", docs_registers_exist),
         ("workflow_publishes_site_only", workflow_publishes_site_only),

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Golden Digital home">
       <span class="brand-mark">G</span><span>GOLDEN<span class="gold"> DIGITAL</span></span>
@@ -23,7 +24,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" id="home">
       <div class="hero-copy">
         <div class="eyebrow"><span class="pulse"></span> THE DIGITAL BUSINESS ECOSYSTEM</div>
@@ -35,7 +36,7 @@
         </div>
         <div class="trust-line"><span class="trust-dot"></span> Built for creators, entrepreneurs and growing businesses</div>
       </div>
-      <div class="hero-visual" aria-label="Abstract digital growth illustration">
+      <div class="hero-visual" role="img" aria-label="Abstract digital growth illustration">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
         <div class="glow"></div>
         <div class="hero-card card-top"><span class="mini-icon">✦</span><div><b>Ideas to action</b><small>Make your next move count</small></div></div>
@@ -212,22 +213,22 @@
 
     <div class="video-card">
 
-        <label>Upload Product Photo</label>
+        <label for="goldPhoto">Upload Product Photo</label>
         <input type="file" id="goldPhoto" accept="image/*">
 
-        <label>Product or Business Name</label>
+        <label for="goldName">Product or Business Name</label>
         <input type="text" id="goldName"
                placeholder="Enter product name">
 
-        <label>Product Price</label>
+        <label for="goldPrice">Product Price</label>
         <input type="text" id="goldPrice"
                placeholder="Example: ₦25,000">
 
-        <label>Product Description</label>
+        <label for="goldDescription">Product Description</label>
         <textarea id="goldDescription" rows="3"
                   placeholder="Describe your product..."></textarea>
 
-        <label>Contact Information</label>
+        <label for="goldContact">Contact Information</label>
         <input type="text" id="goldContact"
                placeholder="Phone number or social media">
 
