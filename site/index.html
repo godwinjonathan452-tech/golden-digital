@@ -313,6 +313,95 @@
         ctx.fill();
     }
 
+    // Wraps text to the available width. Words wider than the frame are
+    // split character by character so nothing can overflow the canvas.
+    function wrapLines(text, maxWidth) {
+        const words = String(text).trim().split(/\s+/).filter(Boolean);
+        const lines = [];
+        let current = "";
+
+        for (const word of words) {
+            const candidate = current ? current + " " + word : word;
+
+            if (ctx.measureText(candidate).width <= maxWidth) {
+                current = candidate;
+                continue;
+            }
+
+            if (current) {
+                lines.push(current);
+                current = "";
+            }
+
+            if (ctx.measureText(word).width <= maxWidth) {
+                current = word;
+                continue;
+            }
+
+            let chunk = "";
+            for (const char of word) {
+                if (chunk && ctx.measureText(chunk + char).width > maxWidth) {
+                    lines.push(chunk);
+                    chunk = char;
+                } else {
+                    chunk += char;
+                }
+            }
+            current = chunk;
+        }
+
+        if (current) lines.push(current);
+        return lines;
+    }
+
+    function fitLines(lines, maxLines, maxWidth) {
+        if (lines.length <= maxLines) return lines;
+
+        const kept = lines.slice(0, maxLines);
+        let last = kept[maxLines - 1];
+
+        while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) {
+            last = last.slice(0, -1);
+        }
+
+        kept[maxLines - 1] = last.trimEnd() + "…";
+        return kept;
+    }
+
+    // Draws text centred at x, shrinking the font and wrapping as needed.
+    // The baseline given is the baseline of the last line, so multi-line
+    // text grows upwards into free space instead of into the price badge.
+    function drawFittedText(text, x, baseline, options) {
+        const {
+            maxWidth,
+            maxLines = 1,
+            weight = "",
+            baseSize = 25,
+            minSize = 14,
+            lineHeight = 1.25
+        } = options;
+
+        let size = baseSize;
+        let lines = [];
+
+        for (;;) {
+            ctx.font = `${weight} ${size}px Arial`;
+            lines = wrapLines(text, maxWidth);
+
+            const fitsWidth = lines.every(line => ctx.measureText(line).width <= maxWidth);
+
+            if ((fitsWidth && lines.length <= maxLines) || size <= minSize) break;
+            size -= 2;
+        }
+
+        lines = fitLines(lines, maxLines, maxWidth);
+
+        const step = size * lineHeight;
+        const first = baseline - step * (lines.length - 1);
+
+        lines.forEach((line, index) => ctx.fillText(line, x, first + step * index));
+    }
+
     function drawAdvertisement(elapsed) {
 
         const w = canvas.width;
@@ -375,22 +464,26 @@
         // Product name
 
         ctx.fillStyle = "#f4d36c";
-        ctx.font = "bold 43px Arial";
 
-        const displayName = name.length > 24
-            ? name.substring(0, 21) + "..."
-            : name;
-
-        ctx.fillText(displayName, w / 2, 890);
+        drawFittedText(name, w / 2, 890, {
+            maxWidth: w - 120,
+            maxLines: 2,
+            weight: "bold",
+            baseSize: 43,
+            minSize: 28
+        });
 
         // Description
 
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "25px Arial";
-
         if (description) {
-            const shortDescription = description.substring(0, 65);
-            ctx.fillText(shortDescription, w / 2, 950);
+            ctx.fillStyle = "#ffffff";
+
+            drawFittedText(description, w / 2, 950, {
+                maxWidth: w - 120,
+                maxLines: 2,
+                baseSize: 25,
+                minSize: 17
+            });
         }
 
         // Price
@@ -399,18 +492,30 @@
             roundedBox(150, 1000, 420, 90, 18, "#d4af37");
 
             ctx.fillStyle = "#171717";
-            ctx.font = "bold 38px Arial";
-            ctx.fillText(price, w / 2, 1058);
+
+            drawFittedText(price, w / 2, 1058, {
+                maxWidth: 380,
+                maxLines: 1,
+                weight: "bold",
+                baseSize: 38,
+                minSize: 22
+            });
         }
 
         // Contact
 
         ctx.fillStyle = "#ffffff";
-        ctx.font = "26px Arial";
-        ctx.fillText(
+
+        drawFittedText(
             contact ? "CONTACT: " + contact : "CONTACT US TODAY",
             w / 2,
-            1165
+            1165,
+            {
+                maxWidth: w - 100,
+                maxLines: 1,
+                baseSize: 26,
+                minSize: 15
+            }
         );
 
         ctx.fillStyle = "#d4af37";
