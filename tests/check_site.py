@@ -188,6 +188,39 @@ def stylesheet_reachable():
     return css.count("@media") >= 2, f"{css.count('@media')} media queries"
 
 
+def all_yaml_parses():
+    import yaml
+
+    files = sorted(
+        p for p in ROOT.rglob("*.yml") if ".git/" not in str(p) and "node_modules" not in str(p)
+    ) + sorted(p for p in ROOT.rglob("*.yaml") if ".git/" not in str(p))
+    if not files:
+        return True, "no YAML files"
+    bad = []
+    for f in files:
+        try:
+            yaml.safe_load(f.read_text(encoding="utf-8"))
+        except Exception as exc:
+            bad.append(f"{f.relative_to(ROOT)}: {exc}")
+    return not bad, f"{len(files)} file(s) parse" if not bad else f"invalid: {bad}"
+
+
+def docs_registers_exist():
+    required = [
+        "AGENTS.md",
+        "docs/PROJECT_MASTER_REGISTER.md",
+        "docs/ROADMAP.md",
+        "docs/SECURITY_REGISTER.md",
+        "docs/TEST_REGISTER.md",
+        "docs/DECISIONS.md",
+        "docs/HISTORICAL_RECOVERY_REGISTER.md",
+        "agents/GACOS.md",
+        "agents/roster.md",
+    ]
+    missing = [f for f in required if not (ROOT / f).exists()]
+    return not missing, f"all {len(required)} present" if not missing else f"missing: {missing}"
+
+
 def main() -> int:
     for name, fn in [
         ("html_parses", html_parses),
@@ -197,6 +230,8 @@ def main() -> int:
         ("anchors_resolve", anchors_resolve),
         ("js_syntax_ok", js_syntax_ok),
         ("stylesheet_reachable", stylesheet_reachable),
+        ("all_yaml_parses", all_yaml_parses),
+        ("docs_registers_exist", docs_registers_exist),
         ("workflow_publishes_site_only", workflow_publishes_site_only),
         ("workflow_triggers_only_on_main", workflow_triggers_only_on_main),
         ("no_secrets_in_site", no_secrets_in_site),

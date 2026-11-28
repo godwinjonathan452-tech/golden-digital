@@ -1,0 +1,151 @@
+# GOLDEN DIGITAL — Decision Record
+
+Chronological log of project decisions. **Only the founder resolves OPEN items.**
+An AI or agent may record a recommendation, never a decision.
+
+Format: date · decision · context · who decided · status.
+
+---
+
+## Open — awaiting founder decision
+
+### D-001 · Definition of "one AI use"
+
+**Status:** OPEN · **Raised:** 27 Nov 2026 · **Blocks:** credit ledger (GD-105), pricing, free-tier promise
+
+v5.0 §6 and §4 both approve "five free successful uses", but neither defines
+what one use is. The definition determines whether the free tier costs
+fractions of a cent (text draft) or several dollars (video ad).
+
+**Options**
+| Option | Free-tier cost exposure | Notes |
+|---|---|---|
+| A. One use = one generation request, any feature | High | Simple, but a free video ad can cost more than a month of hosting |
+| B. Cost-weighted uses (text = 1, image = 5, video = 20) | Low | Fair to the founder; harder to explain |
+| C. Free tier limited to the free pipeline (stock footage + Piper + Whisper); generative features paid only | **Lowest** | Preserves the "5 free" promise at $0 marginal cost |
+| D. Free tier = 5 uses on any feature, but each use capped at a hard provider cost | Medium | Requires per-job cost caps |
+
+**Recommendation:** C now, with B as the model once paid features exist.
+
+---
+
+### D-002 · Revenue model
+
+**Status:** OPEN · **Raised:** 27 Nov 2026 · **Blocks:** GD-102, marketplace commission design, Phase 4
+
+v5.0 §6 lists possibilities (subscriptions, credits, marketplace commission,
+enterprise, API fees, creator fees, managed campaigns) without choosing.
+Downstream design (checkout, payouts, Shield dispute rules) depends on this.
+
+---
+
+### D-003 · Supported countries, payment providers, tax handling
+
+**Status:** OPEN · **Raised:** 27 Nov 2026 · **Blocks:** GD-094, GD-095, Phase 4
+
+Requires legal and tax advice. Cannot be resolved by an agent.
+
+---
+
+### D-004 · GitHub Pages source change
+
+**Status:** OPEN — founder action · **Raised:** 27 Nov 2026 · **Blocks:** P-4, SEC-01, SEC-02
+
+**Decision needed:** change Settings → Pages → Source from "Deploy from a
+branch: main /" to **"GitHub Actions"**.
+
+Without it: the custom workflow fails on every push, the whole repository
+(including internal docs) stays publicly downloadable, and merging the `site/`
+move would break the live homepage.
+
+**Recommendation:** approve. It costs nothing and is reversible in the same screen.
+
+---
+
+### D-005 · Language list for GOLDEN TRANSLATE
+
+**Status:** OPEN · **Raised:** 27 Nov 2026 · **Blocks:** GD-037a
+
+Hausa, Yoruba, Igbo, Nigerian Pidgin and Swahili are named in earlier records.
+The full supported list is not recoverable from the repository.
+
+---
+
+## Decided — recorded from founder-approved documents
+
+### D-100 · All founder ideas and accepted assistant proposals are approved scope
+
+**Decided:** founder, v5.0 §0 · **Recorded:** 27 Nov 2026
+
+No downgrade of assistant-originated suggestions. Approved scope is independent
+of implementation status.
+
+### D-101 · GOLDEN DIGITAL remains the product name
+
+**Decided:** founder, v5.0 §0/§1 · **Recorded:** 27 Nov 2026
+
+GOLDEN WORLD INTELLIGENCE NETWORK / GOLDEN WORLD OS is a long-term umbrella
+concept only; it does not rename the product.
+
+### D-102 · Video Studio must produce real video with voice and sound
+
+**Decided:** founder, v5.0 §5 · **Recorded:** 27 Nov 2026
+
+The canvas animation is explicitly a prototype, not the agreed product.
+
+### D-103 · Never expose service-role or paid AI keys in browser code
+
+**Decided:** founder, v5.0 §7/§10 · **Recorded:** 27 Nov 2026
+
+Absolute rule; verified compliant as of 27 Nov 2026.
+
+### D-104 · No merge, deploy or spend without founder approval
+
+**Decided:** founder, v5.0 §0/§10/§14 · **Recorded:** 27 Nov 2026
+
+### D-105 · Preserve the existing site and all working features
+
+**Decided:** founder, v5.0 §9/§10 · **Recorded:** 27 Nov 2026
+
+### D-106 · 50 seats are a design target, not evidence of running agents
+
+**Decided:** founder, v5.0 §2/§3 · **Recorded:** 27 Nov 2026
+
+### D-107 · Phase order: Video Studio before the secure foundation
+
+**Decided:** founder, v5.0 §11 · **Recorded:** 27 Nov 2026
+
+Execution note: from the founder approval rule and blueprint §11. The minimal
+server-side key proxy is inside Phase 1; the full credit ledger remains Phase 2.
+
+---
+
+## Engineering decisions made during autonomous work (27 Nov 2026)
+
+These are implementation choices within approved scope, recorded for review.
+None changes product behaviour, scope or cost.
+
+### E-01 · Test suite written in Python + Node rather than adding a framework
+
+**Why:** zero new runtime dependencies for the product; runs anywhere the repo
+does; no build step introduced. Reversible if the founder prefers Playwright.
+
+### E-02 · Branch `agent/overnight-hardening` created from `agent/pages-publishing-safety`
+
+**Why:** the site files already live in `site/` there; branching from `main`
+would have duplicated the same file edits in two places and guaranteed later
+conflicts.
+
+**Consequence:** this branch is stacked. It should be merged **after** the
+publishing branch, or both together once Pages is switched to GitHub Actions.
+
+### E-03 · Canvas text fitting implemented locally rather than pulled from a library
+
+**Why:** the page has no build step. A dependency-free helper keeps the site
+static, offline-capable and free.
+
+### E-04 · No new product features added overnight
+
+**Why:** the founder authorised bug fixes and documentation, not product scope.
+Items such as auth UI, credits and AI provider integration are recorded as work
+to schedule, not implemented unilaterally.
