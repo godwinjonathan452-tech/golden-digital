@@ -124,3 +124,27 @@ Report: date, goal, decisions taken, files changed, branch and commit,
 what was implemented, tests run and their real results, deployment state
 (none, unless approved), costs incurred (none, unless approved), risks,
 and the single safest next step.
+
+## 8. Operational notes learned the hard way
+
+- **Browser caching hides local edits.** `python3 -m http.server` sends
+  validators, and the verification browser will happily reuse an old `app.js`
+  or `styles.css` after you change it. A `?v=2` on the page URL busts only the
+  document. Serve on a *new port* (new origin) when you must be certain the
+  browser fetched what you just wrote. This produced a false "fix did not work"
+  conclusion once; do not trust a screenshot taken from a stale origin.
+- **Pushing needs an explicit credential helper here.**
+  `git -c credential.helper='!f() { echo username=x-access-token; echo password=$GITHUB_TOKEN; }; f' push`
+  Avoid putting the token in the remote URL, which would persist it in
+  `.git/config`.
+- **Tests must exercise the real files.** `check_canvas_text.js` and
+  `check_narration.js` read functions out of `site/index.html` and
+  `site/app.js` at run time. Keep that property; a copied implementation proves
+  nothing.
+- **The suite is stdlib-only.** `check_site.py` uses `html.parser` and `re`,
+  not BeautifulSoup. Do not add a dependency for a check.
+- **Third-party scripts are pinned.** See `docs/DECISIONS.md` E-05 for the
+  five-step bump procedure; `cdn_scripts_pinned` fails CI if you forget.
+- **Never advertise an unbuilt feature.** The page labels unbuilt areas
+  PLANNED for a reason; the register codes (DV/TV/PI/INT/ANI) exist so status
+  claims stay honest.
