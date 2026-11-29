@@ -3,6 +3,18 @@
 // Founded by Godwin Jonathan
 // ========================================
 
+// Ensures generated narration separates sentences correctly when the user's
+// description has no closing punctuation.
+function asSentence(value) {
+    const text = String(value).trim();
+
+    if (!text) {
+        return "";
+    }
+
+    return /[.!?…]$/.test(text) ? text : text + ".";
+}
+
 document.addEventListener("DOMContentLoaded", function () {
 
     // MOBILE NAVIGATION
@@ -226,9 +238,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const script =
-            "Looking for something special? Meet " + name + ". " +
-            description + " " +
-            (price ? "Available for " + price + ". " : "") +
+            "Looking for something special? Meet " + asSentence(name) + " " +
+            (description ? asSentence(description) + " " : "") +
+            (price ? "Available for " + asSentence(price) + " " : "") +
             "Discover the difference today. " +
             (contact ? "Contact us at " + contact + " to learn more." : "Contact the business today to learn more.");
 

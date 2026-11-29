@@ -1,0 +1,38 @@
+name: Verification
+
+# Runs the project test suite on pull requests and on development branches.
+# This workflow never deploys and uses no secrets.
+
+on:
+  pull_request:
+  push:
+    branches-ignore: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependency
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Run static checks
+        run: python3 tests/check_site.py
+
+      - name: Run canvas text layout checks
+        run: node tests/check_canvas_text.js
+
+      - name: Run narration text checks
+        run: node tests/check_narration.js

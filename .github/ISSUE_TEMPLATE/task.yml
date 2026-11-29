@@ -1,0 +1,136 @@
+name: GACOS task
+description: Register a unit of work for the GOLDEN DIGITAL workforce
+title: "[GD-????] <imperative title>"
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue = one task. Fields mirror `agents/GACOS.md` §2.1.
+        Do not open a task without a verification method (GACOS §2.4 G-3).
+
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID
+      description: Format GD-<module>-<seq>, e.g. GD-VIDEO-012
+      placeholder: GD-VIDEO-012
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Intent, constraints, and explicit out-of-scope
+      placeholder: What must change, and what must not.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owning seat
+      description: Exactly one owner. See agents/roster.md for seat numbers.
+      options:
+        - "1 Chief AI Manager"
+        - "2 Deputy Operations"
+        - "3 Product strategy"
+        - "4 Decision records"
+        - "8 Product architecture"
+        - "9 Frontend"
+        - "10 Backend"
+        - "11 Database"
+        - "17 Media pipeline"
+        - "20 Video Studio"
+        - "23 Voice and audio"
+        - "35 Security"
+        - "40 QA"
+        - "41 Independent review"
+        - "50 Cost control"
+        - "unassigned"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["P0 critical", "P1 high", "P2 normal", "P3 low"]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - BACKLOG
+        - PLANNED
+        - READY
+        - IN_PROGRESS
+        - REVIEW
+        - BLOCKED
+        - AWAITING_FOUNDER_APPROVAL
+        - COMPLETED
+    validations:
+      required: true
+
+  - type: input
+    id: depends
+    attributes:
+      label: Dependencies
+      description: Blocking task IDs, or "none"
+      placeholder: GD-AUTH-003, none
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: Observable outcome — not an activity
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification method
+      description: The exact test or check that proves completion
+      placeholder: python3 tests/check_site.py passes; new check added for X
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Permission tier
+      options:
+        - "R read-only"
+        - "D draft"
+        - "B branch + PR"
+        - "A approval-gated"
+    validations:
+      required: true
+
+  - type: input
+    id: cost
+    attributes:
+      label: Cost budget
+      description: Maximum model/provider spend in USD. Use 0 if none.
+      placeholder: "0.00"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: approval
+    attributes:
+      label: Founder approval
+      options:
+        - label: This task requires founder approval before merge, deploy or spend
+          required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (fill on completion)
+      description: Commit, PR, test output, screenshot. Required before COMPLETED.

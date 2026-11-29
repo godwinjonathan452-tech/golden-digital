@@ -1,15 +1,16 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Publishes the public website to GitHub Pages.
+#
+# DEPLOYMENT IS MANUAL. This workflow has no push trigger, so merging code into
+# main publishes nothing. Publication happens only when a person starts this
+# workflow from Actions -> "Deploy static content to Pages" -> Run workflow, on
+# main. If automatic publishing is ever wanted again, add a push trigger on
+# purpose and record the decision in docs/DECISIONS.md.
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# Least privilege: read the files, publish the artifact, nothing else.
 permissions:
   contents: read
   pages: write
@@ -24,6 +25,9 @@ concurrency:
 jobs:
   # Single deploy job since we're just deploying
   deploy:
+    # A manual run can be started from any branch. Pages must only ever publish
+    # what has been reviewed on main, so every other ref is refused here.
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -36,8 +40,10 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          # Publish the public website only. Internal documentation, agent
+          # configurations and project records stay outside site/ so they are
+          # never served by GitHub Pages.
+          path: './site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
