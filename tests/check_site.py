@@ -56,6 +56,38 @@ def parse():
     return c
 
 
+FAVICON_RE = re.compile(r'<link[^>]+rel=["\']icon["\'][^>]*>', re.IGNORECASE)
+
+
+def favicon_declared():
+    """A missing icon makes every browser ask for /favicon.ico and log a 404."""
+    match = FAVICON_RE.search(INDEX.read_text(encoding="utf-8"))
+    if not match:
+        return False, "no <link rel=\"icon\"> — browsers fall back to /favicon.ico"
+    tag = match.group(0)
+    href = re.search(r'href=["\']([^"\']+)["\']', tag)
+    if not href:
+        return False, f"icon link without href: {tag}"
+    value = href.group(1)
+    if value.startswith("data:image/svg+xml"):
+        return ("%3Csvg" in value or "<svg" in value), (
+            "inline SVG icon declared" if ("%3Csvg" in value or "<svg" in value)
+            else "data URI is not an SVG"
+        )
+    path = SITE / value.lstrip("./")
+    return path.is_file(), f"icon file {value}: {'present' if path.is_file() else 'MISSING'}"
+
+
+def site_scripts_all_referenced():
+    """Every published .js must be loaded by the page; dead files confuse review."""
+    index = INDEX.read_text(encoding="utf-8")
+    orphans = [
+        js.name for js in sorted(SITE.glob("*.js"))
+        if f'"{js.name}"' not in index and f"'{js.name}'" not in index
+    ]
+    return not orphans, "every published script is referenced" if not orphans else f"unreferenced: {orphans}"
+
+
 def html_parses():
     c = parse()
     return len(c.tags) > 50, f"{len(c.tags)} tags parsed"
@@ -97,7 +129,7 @@ def js_syntax_ok():
     if not subprocess.run(["which", "node"], capture_output=True).stdout.strip():
         return True, "SKIPPED — node not installed"
     bad = []
-    for js in sorted(SITE.glob("*.js")):
+    for js in sorted(list(SITE.glob("*.js")) + list((ROOT / "src").glob("*.js"))):
         r = subprocess.run(["node", "--check", str(js)], capture_output=True, text=True)
         if r.returncode != 0:
             bad.append(f"{js.name}: {r.stderr.strip().splitlines()[:1]}")
@@ -366,6 +398,8 @@ def docs_registers_exist():
 def main() -> int:
     for name, fn in [
         ("html_parses", html_parses),
+        ("favicon_declared", favicon_declared),
+        ("site_scripts_all_referenced", site_scripts_all_referenced),
         ("no_duplicate_ids", no_duplicate_ids),
         ("local_assets_exist", local_assets_exist),
         ("no_root_absolute_assets", no_root_absolute_assets),

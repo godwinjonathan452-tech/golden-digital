@@ -59,6 +59,7 @@ how to recover it.
 | Evidence | Changelog: "unified platform architecture discussed" at commit `b691a09` |
 | Impact | `golden-core.js` exists as an orphan implementation with no record of the architecture it was meant to serve |
 | Recovery | Founder recollection |
+| Status 29 Nov 2026 | **File preserved, not deleted.** Audited: it defines `window.GOLDEN_CORE` (a keyword classifier plus status metadata), no page loads it, and it is approved content named in the blueprint (commit `b691a09`), GD-029 and `README.txt`. It moved from `site/golden-core.js` to `src/golden-core.js` so the published site carries only code that runs. The architecture behind it is still unrecovered. |
 
 ### R-07 · Supabase backend state
 

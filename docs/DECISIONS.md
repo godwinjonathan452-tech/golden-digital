@@ -67,6 +67,29 @@ closes the gap. **Until that merge lands, do not push to `main`.**
 
 ---
 
+### D-007 · An inline favicon, and unfinished code out of the published site
+
+**Status:** **DECIDED 29 Nov 2026** · **Applies:** `site/index.html`, `src/`
+
+**Favicon.** The site declared no icon, so every browser requested
+`/favicon.ico` and logged a 404. Fixed with one `<link rel="icon">` carrying an
+inline SVG data URI: dark rounded square, gold border, gold "G", matching the
+`.brand-mark` style. No new file, no extra request, no design change.
+
+**Orphan file.** `golden-core.js` was published but loaded by nothing. It is
+*not* unnecessary — it is the GOLDEN CORE foundation named in the blueprint
+(commit `b691a09`), GD-029 and `README.txt`, and the founding records call the
+architecture behind it unrecovered. Deleting it would destroy approved project
+content, so it moved to `src/golden-core.js`, byte for byte, with history
+preserved. The published artifact now holds only code the page runs.
+
+**When the core is wired into the interface**, move it back into `site/` and
+load it from `index.html`; `tests/check_site.py :: site_scripts_all_referenced`
+fails on any published script nothing references, so the move cannot be
+forgotten or done silently.
+
+---
+
 ### D-006 · Deployment is manual, not automatic
 
 **Status:** **DECIDED 29 Nov 2026** — founder instruction · **Applies:** `.github/workflows/static.yml`

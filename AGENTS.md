@@ -36,7 +36,8 @@ site/                     ← the ONLY published directory
   styles.css              base styles (minified)
   app.js                  nav, Marketing Studio, Creative Director injection
   auth.js                 Supabase auth handlers — NOT wired to any UI yet
-  golden-core.js          GOLDEN CORE classifier — NOT loaded by any page
+src/                      unpublished code that nothing runs yet
+  golden-core.js          GOLDEN CORE classifier v0.1 — kept out of site/ deliberately
 .github/
   workflows/static.yml    Pages deploy (artifact path ./site)
   ISSUE_TEMPLATE/task.yml task schema for the shared registry
