@@ -230,6 +230,24 @@ whitespace · returns empty for empty input · no sentence runs into the next.
 | **Not verified** | That GitHub skips the deploy on a merge — that needs a real merge to `main`, which is not allowed yet. The evidence is structural: the trigger block contains no `push` key, and GitHub only runs a workflow for the triggers it declares |
 | **Not verified** | That `workflow_dispatch` succeeds end to end. Running it would publish the site, so it is the founder's call after merge |
 
+### T-021 — Favicon and orphan-file fix
+
+| | |
+|---|---|
+| Date | 29 Nov 2026 |
+| Trigger | Pre-deployment audit findings: `/favicon.ico` 404 and an unreferenced published script |
+| Change | `<link rel="icon">` with an inline SVG data URI in `site/index.html`; `site/golden-core.js` moved to `src/golden-core.js` |
+| Check | `favicon_declared` — an icon link must exist; a data URI must be SVG, a file icon must exist on disk |
+| Check | `site_scripts_all_referenced` — every `.js` in `site/` must be named in `index.html` |
+| Check | `js_syntax_ok` extended to parse `src/*.js` too, so unpublished code cannot rot silently |
+| Mutation test | Delete the icon link → `favicon_declared` **FAILs** ("no <link rel="icon"> — browsers fall back to /favicon.ico") |
+| Mutation test | Copy `golden-core.js` back into `site/` → `site_scripts_all_referenced` **FAILs** ("unreferenced: ['golden-core.js']") |
+| Browser test | Icon declared `rel=icon type=image/svg+xml`; rendered via `Image()` → 150×150, 5 657 gold px + 16 358 dark px (not blank) |
+| Browser test | **`/favicon.ico` is no longer requested at all** (9 requests total, unchanged) |
+| Browser test | 0 HTTP ≥400, 0 console errors/warnings, 0 browser log errors, 0 exceptions |
+| Suite | `check_site.py` **25/25**; canvas 12/12; narration 7/7 |
+| Content check | `git show origin/main:site/golden-core.js \| diff - src/golden-core.js` → identical, byte for byte |
+
 ---
 
 ## 4. Not tested (honest gaps)

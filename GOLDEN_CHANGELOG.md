@@ -178,6 +178,18 @@ November 29, 2026 · 09:45 · commit pending
 - Remaining work: the gate protects main only after this branch merges; the first manual deployment is still to be done by the founder.
 - Next development step: merge after review, then the founder triggers the first manual deployment.
 
+November 29, 2026 · 02:10 · commit pending
+
+- Stage: pre-deployment cleanup.
+- Files affected: site/index.html, site/golden-core.js -> src/golden-core.js, tests/check_site.py, README.txt, AGENTS.md, docs/DECISIONS.md, docs/HISTORICAL_RECOVERY_REGISTER.md, docs/TEST_REGISTER.md.
+- Changes made: declared an inline SVG favicon so browsers stop requesting /favicon.ico; moved the unreferenced golden-core.js out of the published site into src/ without changing a byte of it; added two checks that guard both fixes and extended the JS syntax check to src/.
+- Reason: the pre-deployment audit found a favicon 404 in every visitor's console and a published file the page never loads.
+- Tests performed: check_site.py - 25/25; both new checks mutation-tested and failing when the fix is undone; browser run shows the icon rendering 150x150 with gold and dark pixels, zero requests for favicon.ico, zero 4xx, zero console errors; canvas 12/12; narration 7/7.
+- Bugs discovered: golden-core.js is approved content recorded in the blueprint (commit b691a09), GD-029 and README, so deleting it would have destroyed project history.
+- Bugs fixed: favicon 404; dead file shipped in the public bundle.
+- Remaining work: nothing merged or deployed. The core stays unwired until something uses it.
+- Next development step: first manual deployment after founder approval.
+
 Permanent Update Format
 
 Every future development update must contain:

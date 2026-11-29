@@ -20,10 +20,14 @@ The website that is published lives in the site/ folder:
 - site/styles.css
 - site/app.js
 - site/auth.js        (Supabase handlers - not yet connected to any form)
-- site/golden-core.js (GOLDEN CORE classifier - not yet loaded by the page)
+- site/favicon        (inline SVG icon in index.html - no separate file)
 
 Everything outside site/ is internal and must never be published:
 documentation, agent configurations, registers, tests and the blueprint.
+
+Unfinished code that is not part of the published site lives in src/:
+- src/golden-core.js  (GOLDEN CORE classifier, v0.1 - no page loads it yet; keep it
+                       out of site/ until something actually uses it)
 
 HOW TO USE ON ANDROID
 1. Open github.com in Chrome and sign in.
