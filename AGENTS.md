@@ -114,6 +114,11 @@ this branch is published until it merges.
 push to `main` until then. See `docs/SECURITY_REGISTER.md` SEC-01 and
 `docs/DECISIONS.md` D-004.
 
+**Publishing is manual** (`docs/DECISIONS.md` D-006). Once the branch merges,
+nothing publishes on merge. To release: Actions → "Deploy static content to
+Pages" → Run workflow → `main`. An agent must never start that run without
+explicit founder approval; it is the step that changes the public website.
+
 ## 6. Before you start work
 
 1. Read this file.

@@ -41,8 +41,12 @@ committed, the v5.0 blueprint itself.
 **P-4 is done.** Pages now builds from the workflow, so the `site/` merge is
 safe and `./site` becomes the published root on the first deploy after merge.
 
+**Publishing is manual (D-006).** The deploy workflow has no push trigger, so a
+merge changes nothing public. Release happens only from Actions → "Deploy
+static content to Pages" → Run workflow → `main`, by the founder.
+
 **Remaining exposure until merge:** `main`'s `static.yml` still uploads
-`path: '.'`. A push to `main` before the merge would publish the whole
+`path: '.'` and still runs on push. A push to `main` before the merge would publish the whole
 repository; `/docs/GOLDEN_AI_HEADQUARTERS.md` and `/agents/chief-ai-manager.md`
 already answer HTTP 200. The merge replaces that workflow. Until then: no push
 to `main`, and no deploy without founder approval.

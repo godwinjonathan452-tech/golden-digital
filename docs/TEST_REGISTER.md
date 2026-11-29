@@ -214,6 +214,22 @@ whitespace · returns empty for empty input · no sentence runs into the next.
 | Finding | `main`'s `static.yml` uploads `path: '.'`, so a push to `main` would publish the whole repo. Probed `/docs/GOLDEN_AI_HEADQUARTERS.md` and `/agents/chief-ai-manager.md` → **HTTP 200** |
 | Conclusion | The platform change is in effect and the site still serves. Deploying the branch would be the first deployment of the new layout — **not done, waiting for approval** |
 
+### T-020 — Manual deployment gate
+
+| | |
+|---|---|
+| Date | 29 Nov 2026 |
+| Requirement | Merging to `main` must not publish; deployment needs an explicit manual trigger |
+| Change | `static.yml` triggers only on `workflow_dispatch`; the `push` trigger is gone; deploy job gains `if: github.ref == 'refs/heads/main'` |
+| Check | `deploy_triggers_manual_only` — trigger block must be exactly `{workflow_dispatch}` and must not contain `push` |
+| Check | `deploy_requires_main_ref` — the single `deploy` job must carry a `refs/heads/main` guard |
+| Check | `workflow_publishes_site_only` — upload path is still `./site` (unchanged) |
+| Mutation test | Re-adding `push: branches: ["main"]` → `deploy_triggers_manual_only` **FAILs** ("push trigger present: merging to main would publish automatically") |
+| Mutation test | Deleting the `if:` guard → `deploy_requires_main_ref` **FAILs** ("deploy job has no main-only ref guard") |
+| Suite | `check_site.py` **23/23** after restoring the file; canvas 12/12; narration 7/7 |
+| **Not verified** | That GitHub skips the deploy on a merge — that needs a real merge to `main`, which is not allowed yet. The evidence is structural: the trigger block contains no `push` key, and GitHub only runs a workflow for the triggers it declares |
+| **Not verified** | That `workflow_dispatch` succeeds end to end. Running it would publish the site, so it is the founder's call after merge |
+
 ---
 
 ## 4. Not tested (honest gaps)

@@ -67,6 +67,35 @@ closes the gap. **Until that merge lands, do not push to `main`.**
 
 ---
 
+### D-006 · Deployment is manual, not automatic
+
+**Status:** **DECIDED 29 Nov 2026** — founder instruction · **Applies:** `.github/workflows/static.yml`
+
+**Decision:** the Pages workflow runs only on `workflow_dispatch`. It has no
+`push` trigger, so merging to `main` publishes nothing. A person must open
+Actions → "Deploy static content to Pages" → Run workflow on `main`.
+
+**Why:** with the Pages source set to GitHub Actions, a merge and a public
+release had become the same action with no review step in between. The founder
+wants the option to merge reviewed code without publishing it.
+
+**Second guard:** the deploy job carries `if: github.ref == 'refs/heads/main'`.
+A manual run started from a feature branch is skipped, so unreviewed code
+cannot reach the live site.
+
+**How to publish:** Actions → Deploy static content to Pages → Run workflow →
+branch `main` → Run. Nothing else publishes.
+
+**How to revert:** add the `push: branches: ["main"]` trigger back, and record
+that reversal here. `tests/check_site.py :: deploy_triggers_manual_only` fails
+if a push trigger reappears without this decision changing.
+
+**Caveat:** the gate protects `main` only after this branch merges. Until then
+`main` still carries the push-triggered workflow, so a push to `main` would
+deploy.
+
+---
+
 ### D-005 · Language list for GOLDEN TRANSLATE
 
 **Status:** OPEN · **Raised:** 27 Nov 2026 · **Blocks:** GD-037a

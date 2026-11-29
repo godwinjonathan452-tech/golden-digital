@@ -178,15 +178,42 @@ def workflow_publishes_site_only():
     return True, "single upload path = ./site"
 
 
-def workflow_triggers_only_on_main():
+def deploy_triggers_manual_only():
+    """Merging to main must publish nothing; only a human starts a deploy."""
     if not have_yaml():
         return True, "SKIPPED — pyyaml not installed (CI installs it)"
 
     import yaml
 
     doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-    branches = doc[True]["push"]["branches"]
-    return branches == ["main"], f"push branches = {branches}"
+    # PyYAML reads the bare key `on` as the boolean True.
+    triggers = doc.get(True, doc.get("on"))
+    if not isinstance(triggers, dict):
+        return False, f"unreadable trigger block: {triggers!r}"
+    names = set(triggers)
+    if "push" in names:
+        return False, "push trigger present: merging to main would publish automatically"
+    if names != {"workflow_dispatch"}:
+        return False, f"expected only workflow_dispatch, found {sorted(names)}"
+    return True, "workflow_dispatch only — merging publishes nothing"
+
+
+def deploy_requires_main_ref():
+    """A manual run from a feature branch must not reach the live site."""
+    if not have_yaml():
+        return True, "SKIPPED — pyyaml not installed (CI installs it)"
+
+    import yaml
+
+    doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    jobs = doc.get("jobs") or {}
+    if set(jobs) != {"deploy"}:
+        return False, f"unexpected jobs: {sorted(jobs)}"
+    guard = str(jobs["deploy"].get("if") or "")
+    normalised = guard.replace("refs/heads/main'", "refs/heads/main")
+    if "refs/heads/main" not in normalised:
+        return False, f"deploy job has no main-only ref guard (if: {guard!r})"
+    return True, f"deploy job guarded: {guard.strip()}"
 
 
 SECRET_PATTERNS = [
@@ -354,7 +381,8 @@ def main() -> int:
         ("cdn_scripts_pinned", cdn_scripts_pinned),
         ("docs_registers_exist", docs_registers_exist),
         ("workflow_publishes_site_only", workflow_publishes_site_only),
-        ("workflow_triggers_only_on_main", workflow_triggers_only_on_main),
+        ("deploy_triggers_manual_only", deploy_triggers_manual_only),
+        ("deploy_requires_main_ref", deploy_requires_main_ref),
         ("no_secrets_in_site", no_secrets_in_site),
         ("no_source_maps_or_env_in_site", no_source_maps_or_env_in_site),
         ("internal_docs_not_published", internal_docs_not_published),

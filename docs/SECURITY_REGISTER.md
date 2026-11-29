@@ -40,6 +40,7 @@ It never records secrets.
 | SEC-11 | Canvas advertisement text overflow | Low | fixed 27 Nov 2026 | **CLOSED — `tests/check_canvas_text.js`** |
 | SEC-12 | Header button class typo rendered a stray control on desktop | Low | fixed 27 Nov 2026 | **CLOSED — `tests/check_site.py`** |
 | SEC-13 | No automated secret scanning in CI | Medium | no CI beyond deploy | **OPEN** |
+| SEC-15 | A merge published the live site with no review step | Low | Pages `build_type: workflow` plus a `push` trigger meant merge = release | **FIXED 29 Nov 2026** — deploy runs only on `workflow_dispatch` and the job is guarded by `github.ref == 'refs/heads/main'`; `deploy_triggers_manual_only` and `deploy_requires_main_ref` fail if either guard is removed. Effective on `main` after the branch merges |
 | SEC-14 | No dependency pinning/SRI for the Supabase CDN script | Medium | `site/index.html` | **FIXED 28 Nov 2026** — pinned to `2.119.2` with `integrity="sha384-…"` and `crossorigin="anonymous"`; verified in a browser that the pinned bundle loads and exposes `createClient`; `check_site.py :: cdn_scripts_pinned` fails any future unpinned external script |
 
 ---

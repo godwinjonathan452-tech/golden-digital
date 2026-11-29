@@ -166,6 +166,18 @@ November 29, 2026 · 09:20 · commit pending
 - Remaining work: the branch is not merged and not deployed. Waiting for founder approval.
 - Next development step: after approval, merge and watch the first workflow-based deployment; before that, nothing should be pushed to main.
 
+November 29, 2026 · 09:45 · commit pending
+
+- Stage: deployment control.
+- Files affected: .github/workflows/static.yml, tests/check_site.py, docs/DECISIONS.md, docs/SECURITY_REGISTER.md, docs/ROADMAP.md, docs/TEST_REGISTER.md, AGENTS.md.
+- Changes made: the Pages workflow no longer runs on push, so merging to main publishes nothing; it runs only when a person starts it manually, and the deploy job is skipped unless the run is on main; replaced the old push-trigger check with two checks that fail if either guard is removed; recorded the decision as D-006 and the control as SEC-15.
+- Reason: after the Pages source moved to GitHub Actions, merging and publishing had become the same action with no review step.
+- Tests performed: check_site.py - 23/23; mutation tests prove both new checks fail when the push trigger is re-added or the main-only guard is deleted; canvas 12/12; narration 7/7.
+- Bugs discovered: none new.
+- Bugs fixed: merge-triggered publishing without review.
+- Remaining work: the gate protects main only after this branch merges; the first manual deployment is still to be done by the founder.
+- Next development step: merge after review, then the founder triggers the first manual deployment.
+
 Permanent Update Format
 
 Every future development update must contain:
